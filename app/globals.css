@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@theme inline {
+    --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+    --font-heading: var(--font-playfair), Georgia, serif;
+}
+
+/* Cores retiradas do logo da UPP */
+@theme {
+    --color-navy: #1b3f71;
+    --color-navy-dark: #132d57;
+    --color-gold: #f6d860;
+    --color-crimson: #8a1712;
+    --color-sand: #faf8f4;
+    --color-parchment: #f3ede4;
+    --color-ink: #1f2430;
+    --color-ink-muted: #5f6470;
+    --color-warm-border: #e6dfd2;
+    --animate-fade-up: fade-up 0.7s ease-out both;
+
+    @keyframes fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
