@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { card, zoom } from '@/lib/cardStyles';
 import { NEWS } from '@/lib/content';
 import SectionHeading from './SectionHeading';
 
@@ -9,12 +10,21 @@ export default function News() {
         <section id="noticias" className="mx-auto max-w-7xl px-6 py-20 md:py-24">
             <SectionHeading eyebrow="Vida paroquial" title="Notícias" />
             <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-                <article className="group flex flex-col overflow-hidden rounded-2xl border border-warm-border bg-white transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(19,45,87,0.10)]">
-                    <div className="relative aspect-[16/9] overflow-hidden lg:grow">
+                <article className={`${card} relative flex flex-col overflow-hidden`}>
+                    <div
+                        className={`relative overflow-hidden lg:aspect-[16/9] lg:grow ${lead.wholeImage ? 'aspect-square' : 'aspect-[16/9]'}`}
+                    >
+                        {lead.wholeImage && (
+                            <img
+                                src={lead.image}
+                                alt=""
+                                className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl"
+                            />
+                        )}
                         <img
                             src={lead.image}
                             alt=""
-                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            className={`absolute inset-0 ${zoom} ${lead.wholeImage ? 'object-contain!' : ''}`}
                         />
                     </div>
                     <div className="p-7">
@@ -34,13 +44,11 @@ export default function News() {
                     {rest.map((n) => (
                         <article
                             key={n.title}
-                            className="flex flex-1 items-center gap-5 rounded-2xl border border-warm-border bg-white p-4 transition-[border-color,box-shadow] duration-300 hover:border-navy hover:shadow-[0_12px_32px_rgba(19,45,87,0.08)]"
+                            className={`${card} relative flex flex-1 items-center gap-5 p-4`}
                         >
-                            <img
-                                src={n.image}
-                                alt=""
-                                className="h-28 w-24 shrink-0 rounded-xl object-cover sm:w-28"
-                            />
+                            <div className="h-28 w-24 shrink-0 overflow-hidden rounded-xl sm:w-28">
+                                <img src={n.image} alt="" className={zoom} />
+                            </div>
                             <div>
                                 <div className="flex flex-wrap items-center gap-2 text-xs">
                                     <span className="rounded-full bg-navy/10 px-2.5 py-0.5 font-medium text-navy">

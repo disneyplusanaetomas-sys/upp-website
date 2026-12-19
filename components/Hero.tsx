@@ -5,7 +5,11 @@ import TodayMasses from './TodayMasses';
 
 export default function Hero() {
     return (
-        <section id="topo" className="relative overflow-hidden bg-navy-dark">
+        <section
+            id="topo"
+            className="relative flex items-center overflow-hidden bg-navy-dark lg:min-h-[90svh]"
+        >
+            <img src={HERO.poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
             <video
                 className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
                 src={HERO.video}
@@ -16,21 +20,16 @@ export default function Hero() {
                 playsInline
                 aria-hidden="true"
             />
-            <img
-                src={HERO.poster}
-                alt=""
-                className="absolute inset-0 hidden h-full w-full object-cover motion-reduce:block"
-            />
-            <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(19,45,87,0.88)_0%,rgba(19,45,87,0.7)_55%,rgba(138,23,18,0.66)_100%)]" />
-            <div className="relative mx-auto grid max-w-7xl gap-12 px-6 pb-20 pt-36 md:pb-28 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-                <div className="animate-fade-up">
-                    <span className="inline-flex rounded-full bg-gold px-3 py-1 text-xs font-semibold uppercase tracking-wider text-navy-dark">
+            <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(19,45,87,0.86)_0%,rgba(19,45,87,0.58)_55%,rgba(138,23,18,0.5)_100%)]" />
+            <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-6 pb-20 pt-36 md:pb-28 lg:grid-cols-[1.4fr_1fr]">
+                <div className="animate-fade-up lg:self-center">
+                    <span className="inline-flex rounded-full bg-gold px-3 py-1 lg:hidden text-xs font-semibold uppercase tracking-wider text-navy-dark">
                         Unidade Pastoral de Penela
                     </span>
-                    <h1 className="mt-6 font-heading text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[60px]">
-                        Unidos na fé,
+                    <h1 className="mt-6 lg:mt-0 font-heading text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[60px]">
+                        Um novo olhar
                         <br />
-                        <span className="text-gold">esperança</span> e caridade.
+                        com <span className="text-gold">esperança</span>
                     </h1>
                     <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
                         Horários de missas, notícias e eventos das nossas comunidades, tudo num só

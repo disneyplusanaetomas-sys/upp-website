@@ -1,0 +1,142 @@
+/* eslint-disable @next/next/no-img-element */
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
+import { PARISHES } from '@/lib/content';
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+export const generateStaticParams = () => PARISHES.map(({ slug }) => ({ slug }));
+
+const findParish = async (params: Props['params']) => {
+    const { slug } = await params;
+    return PARISHES.find((p) => p.slug === slug) ?? notFound();
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { name, description } = await findParish(params);
+    return {
+        title: `${name} | Unidade Pastoral de Penela`,
+        description: `${description} História, povoações e capelas.`
+    };
+}
+
+export default async function ParishPage({ params }: Props) {
+    const parish = await findParish(params);
+    const hasChapels = parish.places.some((p) => p.chapel);
+
+    return (
+        <>
+            <Header />
+            <main>
+                <section id="topo" className="bg-navy-dark text-white">
+                    <div className="mx-auto max-w-7xl px-6 pb-14 pt-32 md:pb-16">
+                        <Link
+                            href="/#paroquias"
+                            className="inline-flex items-center gap-2 py-2 font-semibold hover:text-gold"
+                        >
+                            <ArrowLeft className="h-4 w-4" /> As nossas paróquias
+                        </Link>
+                        <h1 className="mt-2 text-balance font-heading text-4xl font-bold leading-[1.15] tracking-tight md:text-[56px]">
+                            {parish.name}
+                        </h1>
+                        <p className="mt-4 text-xl text-gold">{parish.patron}</p>
+                    </div>
+                </section>
+
+                <div className="bg-white">
+                    <div className="mx-auto max-w-7xl space-y-16 px-6 py-14 md:space-y-20 md:py-24">
+                        {parish.churches.map(({ name, image, history }, i) => (
+                            <section
+                                key={name}
+                                aria-labelledby={`igreja-${i}`}
+                                className={`grid gap-x-16 gap-y-7 lg:grid-cols-2 ${image ? 'items-center' : 'items-start'}`}
+                            >
+                                {image && (
+                                    <img
+                                        src={image}
+                                        alt={name}
+                                        className={`aspect-3/2 w-full rounded-2xl object-cover ${i % 2 ? 'lg:order-2' : ''}`}
+                                    />
+                                )}
+                                <div className={image ? '' : 'contents'}>
+                                    <h2
+                                        id={`igreja-${i}`}
+                                        className="font-heading text-3xl font-semibold tracking-tight text-navy-dark md:text-4xl"
+                                    >
+                                        {name}
+                                    </h2>
+                                    <div
+                                        className={`space-y-4 text-lg leading-relaxed ${image ? 'mt-4' : ''}`}
+                                    >
+                                        {history.map((text) => (
+                                            <p key={text}>{text}</p>
+                                        ))}
+                                    </div>
+                                </div>
+                            </section>
+                        ))}
+                        <div className="flex justify-end">
+                            <Link
+                                href="/#missas"
+                                className="inline-flex rounded-full bg-gold px-6 py-3 font-semibold text-navy-dark"
+                            >
+                                Ver todos os horários
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+
+                <section aria-labelledby="povoacoes" className="bg-parchment">
+                    <div className="mx-auto max-w-7xl px-6 py-14 md:py-20">
+                        <h2
+                            id="povoacoes"
+                            className="font-heading text-3xl font-semibold tracking-tight text-navy-dark md:text-[40px]"
+                        >
+                            {hasChapels ? 'Povoações e capelas' : 'Povoações'}
+                        </h2>
+                        <ul className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 md:grid-cols-3 lg:grid-cols-4">
+                            {parish.places.map((p) => (
+                                <li key={p.name}>
+                                    <p className="text-lg font-semibold text-navy-dark">{p.name}</p>
+                                    {p.chapel && (
+                                        <p className="text-ink-muted">Capela de {p.chapel}</p>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+
+                <nav
+                    aria-labelledby="outras-paroquias"
+                    className="mx-auto max-w-7xl px-6 py-14 md:py-20"
+                >
+                    <h2
+                        id="outras-paroquias"
+                        className="font-heading text-2xl font-semibold text-navy-dark"
+                    >
+                        Outras paróquias
+                    </h2>
+                    <ul className="mt-5 grid gap-4 md:grid-cols-3">
+                        {PARISHES.filter((p) => p.slug !== parish.slug).map((p) => (
+                            <li key={p.slug}>
+                                <Link
+                                    href={`/paroquias/${p.slug}`}
+                                    className="flex h-full items-center justify-between gap-4 rounded-2xl border border-warm-border bg-white px-6 py-5 font-semibold text-navy-dark transition-colors hover:border-navy-dark"
+                                >
+                                    {p.name} <ArrowRight className="h-5 w-5 shrink-0" />
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            </main>
+            <Footer />
+        </>
+    );
+}

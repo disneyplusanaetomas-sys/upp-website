@@ -1,102 +1,118 @@
 'use client';
 
-import { MapPin } from 'lucide-react';
 import { useState } from 'react';
-import { MASSES, WEEK_LABEL } from '@/lib/content';
+import { CONTACT, MASSES, PARISHES, WEEK_LABEL } from '@/lib/content';
 import { formatDate } from '@/lib/dates';
 import { useToday } from '@/lib/useToday';
 import SectionHeading from './SectionHeading';
 
-const DAYS = [...new Set(MASSES.map((m) => m.date))];
+const DAYS = [...new Set(MASSES.map((m) => m.date))].sort();
 
-const weekday = (iso: string) => formatDate(iso, { weekday: 'long' });
-const shortWeekday = (iso: string) => weekday(iso).slice(0, 3);
+const dayOfWeek = (iso: string) => new Date(`${iso}T12:00:00Z`).getUTCDay();
+const daysBetween = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 86_400_000;
+
+/** Sábado e domingo mais próximos, sem os dias que já passaram */
+function nextWeekend(today: string | null) {
+    const days = DAYS.filter((d) => [0, 6].includes(dayOfWeek(d)) && (!today || d >= today));
+    return days.filter((d) => daysBetween(days[0], d) <= 1);
+}
 
 export default function Masses() {
     const today = useToday();
-    const [chosen, setChosen] = useState<string | null>(null);
+    const [parish, setParish] = useState<string | null>(null);
+    const [wholeWeek, setWholeWeek] = useState(false);
 
-    // Abre no dia de hoje ou, se não houver celebrações, no dia seguinte que as tenha.
-    const day = chosen ?? DAYS.find((d) => today && d >= today) ?? DAYS[DAYS.length - 1];
-    const masses = MASSES.filter((m) => m.date === day);
+    const places = PARISHES.find((p) => p.slug === parish)?.massPlaces;
+    const days = (wholeWeek ? DAYS : nextWeekend(today))
+        .map((date) => ({
+            date,
+            masses: MASSES.filter((m) => m.date === date && (!places || places.includes(m.place)))
+        }))
+        .filter((d) => d.masses.length > 0);
 
     return (
         <section id="missas" className="bg-parchment">
             <div className="mx-auto max-w-7xl px-6 py-20 md:py-24">
-                <SectionHeading eyebrow={WEEK_LABEL} title="Horários de missas" />
+                <SectionHeading
+                    eyebrow={WEEK_LABEL}
+                    title={wholeWeek ? 'Missas desta semana' : 'Missas deste fim de semana'}
+                />
 
-                <div className="overflow-hidden rounded-2xl bg-white shadow-[0_16px_40px_rgba(19,45,87,0.08)] lg:grid lg:grid-cols-[300px_1fr]">
-                    <div
-                        role="group"
-                        aria-label="Escolher o dia"
-                        className="grid grid-cols-5 gap-1 bg-navy-dark p-2 lg:flex lg:flex-col lg:p-4"
-                    >
-                        {DAYS.map((d) => {
-                            const active = d === day;
-                            return (
-                                <button
-                                    key={d}
-                                    type="button"
-                                    aria-pressed={active}
-                                    aria-label={formatDate(d, {
+                <div role="group" aria-label="Escolher a paróquia" className="flex flex-wrap gap-2">
+                    {[{ slug: null, name: 'Todas' }, ...PARISHES].map((p) => (
+                        <button
+                            key={p.name}
+                            type="button"
+                            aria-pressed={parish === p.slug}
+                            onClick={() => setParish(p.slug)}
+                            className={`min-h-11 cursor-pointer rounded-full border px-5 py-2 text-left font-semibold transition-colors ${parish === p.slug ? 'border-navy-dark bg-navy-dark text-white' : 'border-[#d8cdb9] bg-white text-navy-dark hover:border-navy-dark'}`}
+                        >
+                            {p.name}
+                        </button>
+                    ))}
+                </div>
+
+                <div className="mt-8 grid items-start gap-6 lg:grid-cols-2" aria-live="polite">
+                    {days.length === 0 && (
+                        <p className="rounded-2xl bg-white p-8 text-lg lg:col-span-2">
+                            Não há missas marcadas {parish ? 'nesta paróquia ' : ''}
+                            {wholeWeek ? 'nesta semana' : 'neste fim de semana'}. Para saber mais,
+                            ligue{' '}
+                            <a
+                                href={CONTACT.phoneHref}
+                                className="whitespace-nowrap font-semibold text-navy underline"
+                            >
+                                {CONTACT.phone}
+                            </a>
+                            .
+                        </p>
+                    )}
+                    {days.map(({ date, masses }) => (
+                        <section key={date} className="rounded-2xl bg-white px-6 pb-4 pt-7 sm:px-8">
+                            <h3 className="flex items-baseline justify-between gap-3 border-b-2 border-gold pb-4 font-heading text-2xl font-semibold text-navy-dark">
+                                <span className="lining-nums first-letter:uppercase">
+                                    {formatDate(date, {
                                         weekday: 'long',
                                         day: 'numeric',
                                         month: 'long'
                                     })}
-                                    onClick={() => setChosen(d)}
-                                    className={`flex flex-col items-center rounded-xl px-1 py-3 transition-colors lg:flex-1 lg:flex-row lg:gap-4 lg:px-5 ${active ? 'bg-gold text-navy-dark' : 'text-white hover:bg-white/10'}`}
-                                >
-                                    <span className="text-xs capitalize lg:hidden">
-                                        {shortWeekday(d)}
-                                    </span>
-                                    <span className="font-heading text-2xl font-semibold lg:w-10 lg:text-left lg:text-3xl">
-                                        {Number(d.slice(8))}
-                                    </span>
-                                    <span className="hidden font-medium first-letter:uppercase lg:block">
-                                        {weekday(d)}
-                                    </span>
-                                    {d === today && (
-                                        <span
-                                            className={`text-[11px] font-semibold lg:ml-auto lg:text-sm ${active ? '' : 'text-gold'}`}
-                                        >
-                                            Hoje
+                                </span>
+                                {date === today && (
+                                    <span className="font-sans text-base text-crimson">Hoje</span>
+                                )}
+                            </h3>
+                            <ul>
+                                {masses.map((m) => (
+                                    <li
+                                        key={m.time + m.place}
+                                        className="grid grid-cols-[4.75rem_1fr] items-baseline gap-4 py-3.5"
+                                    >
+                                        <span className="font-heading text-2xl font-bold lining-nums text-crimson">
+                                            {m.time}
                                         </span>
-                                    )}
-                                </button>
-                            );
-                        })}
-                    </div>
+                                        <div>
+                                            <p className="text-lg font-semibold text-navy-dark">
+                                                {m.place}
+                                            </p>
+                                            <p className="text-ink-muted">
+                                                {[m.kind, m.note].filter(Boolean).join(' · ')}
+                                            </p>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+                    ))}
+                </div>
 
-                    {/* Altura fixa no computador para a página não saltar ao mudar de dia */}
-                    <div className="p-6 md:p-10 lg:min-h-[600px]" aria-live="polite">
-                        <h3 className="font-heading text-2xl font-semibold text-navy-dark first-letter:uppercase">
-                            {formatDate(day, { weekday: 'long', day: 'numeric', month: 'long' })}
-                        </h3>
-                        <ul className="mt-4 divide-y divide-warm-border">
-                            {masses.map((m) => (
-                                <li
-                                    key={m.time + m.place}
-                                    className="grid grid-cols-[5rem_1fr] items-baseline gap-x-4 py-4 md:grid-cols-[7rem_1fr_auto]"
-                                >
-                                    <span className="font-heading text-2xl font-semibold text-crimson md:text-3xl">
-                                        {m.time}
-                                    </span>
-                                    <div>
-                                        <p className="flex gap-2 text-lg font-semibold text-navy-dark">
-                                            <MapPin className="mt-1.5 h-4 w-4 shrink-0 text-ink-muted" />
-                                            {m.place}
-                                        </p>
-                                        {m.note && (
-                                            <p className="pl-6 text-sm text-ink-muted">{m.note}</p>
-                                        )}
-                                    </div>
-                                    <span className="col-start-2 pl-6 text-sm text-ink-muted md:col-start-3 md:pl-0">
-                                        {m.kind}
-                                    </span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+                <div className="mt-8 text-center">
+                    <button
+                        type="button"
+                        onClick={() => setWholeWeek(!wholeWeek)}
+                        className="min-h-12 cursor-pointer rounded-full bg-navy-dark px-7 py-2.5 font-semibold text-white transition-colors hover:bg-navy"
+                    >
+                        {wholeWeek ? 'Ver só o fim de semana' : 'Ver a semana toda'}
+                    </button>
                 </div>
             </div>
         </section>

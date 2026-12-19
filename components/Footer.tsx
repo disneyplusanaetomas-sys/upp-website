@@ -1,5 +1,6 @@
-import { Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
-import { CONTACT, LINKS, NAV } from '@/lib/content';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import Link from 'next/link';
+import { CONTACT, NAV } from '@/lib/content';
 import Logo from './Logo';
 import Stripe from './Stripe';
 
@@ -10,7 +11,7 @@ export default function Footer() {
     return (
         <footer id="contactos" className="bg-navy-dark text-white">
             <Stripe className="h-1.5" />
-            <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+            <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
                 <div>
                     <Logo size={104} />
                     <p className="mt-6 max-w-xs leading-relaxed text-white/75">
@@ -40,32 +41,23 @@ export default function Footer() {
                     </ul>
                 </div>
                 <div>
-                    <h2 className="font-heading text-xl text-gold">Atendimento</h2>
-                    <ul className="mt-5 space-y-3 text-white/85">
-                        {CONTACT.hours.map((h) => (
-                            <li key={h} className="flex gap-3">
-                                <Clock className={icon} />
-                                {h}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-                <div>
-                    <h2 className="font-heading text-xl text-gold">Ligações</h2>
-                    <ul className="mt-5 space-y-3 text-white/85">
-                        {LINKS.map((l) => (
-                            <li key={l.href}>
-                                <a
-                                    href={l.href}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className={`inline-flex items-center gap-2 ${link}`}
-                                >
-                                    {l.label} <ExternalLink className="h-3.5 w-3.5" />
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
+                    <h2 className="font-heading text-xl text-gold">Redes sociais</h2>
+                    <a
+                        href={CONTACT.facebook}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="Facebook da Unidade Pastoral de Penela"
+                        className="mt-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-navy-dark transition-colors hover:bg-gold"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden
+                            className="h-6 w-6"
+                        >
+                            <path d="M14 22v-8.5h2.9l.45-3.4H14V7.95c0-.98.28-1.65 1.7-1.65h1.8V3.25A24 24 0 0 0 14.87 3.1c-2.6 0-4.37 1.58-4.37 4.5v2.5H7.6v3.4h2.9V22z" />
+                        </svg>
+                    </a>
                 </div>
             </div>
             <div className="border-t border-white/10">
@@ -73,9 +65,9 @@ export default function Footer() {
                     <span>© 2026 Unidade Pastoral de Penela</span>
                     <nav aria-label="Rodapé" className="flex flex-wrap gap-4">
                         {NAV.map((n) => (
-                            <a key={n.href} href={n.href} className={link}>
+                            <Link key={n.href} href={n.href} className={link}>
                                 {n.label}
-                            </a>
+                            </Link>
                         ))}
                     </nav>
                 </div>
