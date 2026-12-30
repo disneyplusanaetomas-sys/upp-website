@@ -15,7 +15,7 @@ export default function Footer() {
                 <div>
                     <Logo size={104} />
                     <p className="mt-6 max-w-xs leading-relaxed text-white/75">
-                        Unidade Pastoral de Penela: quatro paróquias, uma só caminhada de fé,
+                        Unidade Pastoral de Penela: seis paróquias, uma só caminhada de fé,
                         esperança e caridade.
                     </p>
                 </div>

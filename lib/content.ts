@@ -42,6 +42,7 @@ export const LINKS = [
 export const ACCENTS = ['bg-crimson text-white', 'bg-gold text-navy-dark', 'bg-navy text-white'];
 
 const SANTA_EUFEMIA = 'Igreja de Santa Eufémia, Penela';
+const SAO_MIGUEL = 'Igreja de São Miguel, Penela';
 
 type NewsItem = {
     category: string;
@@ -88,7 +89,7 @@ export const NEWS: NewsItem[] = [
     },
     {
         category: 'Serviço pastoral',
-        date: '14 a 20 de dezembro de 2026',
+        date: '28 de dezembro de 2026 a 3 de janeiro de 2027',
         title: 'Horários das celebrações desta semana',
         summary: 'Consulte as Eucaristias e Celebrações da Palavra em toda a Unidade Pastoral.',
         image: unsplash('photo-1504052434569-70ad5836ab65')
@@ -103,41 +104,41 @@ export type Mass = {
     note?: string;
 };
 
-export const WEEK_LABEL = '14 a 20 de dezembro de 2026';
+export const WEEK_LABEL = '28 de dezembro de 2026 a 3 de janeiro de 2027';
+
+/** Dias com nome próprio no calendário litúrgico */
+export const DAY_NOTES: Record<string, string> = {
+    '2027-01-01': 'Dia de Santa Maria, Mãe de Deus',
+    '2027-01-03': 'Domingo da Epifania do Senhor'
+};
 
 const E = 'Eucaristia';
 const P = 'Celebração da Palavra';
 
 // Serviço Pastoral, por ordem cronológica
 export const MASSES: Mass[] = [
-    { date: '2026-12-15', time: '19:30', kind: E, place: 'Trilho' },
-    { date: '2026-12-17', time: '10:00', kind: E, place: SANTA_EUFEMIA },
-    { date: '2026-12-17', time: '19:30', kind: E, place: 'Fetais Fundeiros' },
-    { date: '2026-12-18', time: '11:00', kind: E, place: 'Estalagem' },
-    { date: '2026-12-18', time: '14:00', kind: E, place: 'UCC' },
-    { date: '2026-12-18', time: '19:30', kind: E, place: 'Câneve', note: 'Nossa Senhora do Ó' },
-    { date: '2026-12-19', time: '17:00', kind: E, place: 'Santo Amaro' },
-    { date: '2026-12-19', time: '18:15', kind: P, place: 'Taliscas' },
-    { date: '2026-12-19', time: '18:15', kind: E, place: 'Viavai' },
-    { date: '2026-12-19', time: '18:30', kind: P, place: 'Cerejeiras' },
-    { date: '2026-12-19', time: '19:30', kind: E, place: SANTA_EUFEMIA },
-    { date: '2026-12-20', time: '09:00', kind: E, place: 'Espinhal' },
-    { date: '2026-12-20', time: '10:30', kind: E, place: 'Cumeeira' },
-    { date: '2026-12-20', time: '10:30', kind: E, place: 'Podentes' },
-    { date: '2026-12-20', time: '10:30', kind: P, place: 'Rabaçal' },
+    { date: '2026-12-31', time: '10:00', kind: E, place: SANTA_EUFEMIA },
+    { date: '2027-01-01', time: '09:00', kind: E, place: 'Espinhal' },
+    { date: '2027-01-01', time: '10:30', kind: E, place: 'Cumeeira' },
+    { date: '2027-01-01', time: '10:30', kind: E, place: 'Podentes' },
+    { date: '2027-01-01', time: '10:30', kind: P, place: 'Rabaçal' },
+    { date: '2027-01-01', time: '11:30', kind: E, place: 'Taliscas' },
+    { date: '2027-01-01', time: '12:00', kind: E, place: SAO_MIGUEL },
+    { date: '2027-01-02', time: '17:00', kind: E, place: 'Viavai' },
+    { date: '2027-01-02', time: '18:15', kind: E, place: 'Santo Amaro' },
+    { date: '2027-01-02', time: '18:30', kind: P, place: 'Cerejeiras' },
+    { date: '2027-01-02', time: '19:30', kind: E, place: SANTA_EUFEMIA },
+    { date: '2027-01-03', time: '09:00', kind: E, place: 'Espinhal' },
+    { date: '2027-01-03', time: '10:30', kind: P, place: 'Cumeeira' },
+    { date: '2027-01-03', time: '10:30', kind: E, place: 'Podentes' },
+    { date: '2027-01-03', time: '10:30', kind: E, place: 'Rabaçal' },
+    { date: '2027-01-03', time: '12:00', kind: E, place: SAO_MIGUEL },
     {
-        date: '2026-12-20',
-        time: '12:00',
-        kind: E,
-        place: SANTA_EUFEMIA,
-        note: 'Com Bênção das Grávidas'
-    },
-    {
-        date: '2026-12-20',
+        date: '2027-01-03',
         time: '15:00',
         kind: E,
-        place: 'Sra. do Outeiro',
-        note: 'Festa de Nossa Senhora do Ó'
+        place: 'São Sebastião',
+        note: 'Fogaças do Menino Jesus'
     }
 ];
 
@@ -146,223 +147,371 @@ export type Parish = {
     name: string;
     description: string;
     patron: string;
+    church: string;
     image: string;
     /** Parte da foto que o cartão mostra, quando o centro não serve (object-position) */
     cardFocus?: string;
     /** Locais da lista MASSES que pertencem a esta paróquia */
     massPlaces: string[];
-    /** Uma secção por igreja */
-    churches: { name: string; image?: string; history: string[] }[];
-    places: { name: string; chapel?: string }[];
+    history: string[];
+    /** Por ordem do ano. Vazio quando ainda não temos a informação. */
+    feasts: { when: string; name: string; detail?: string }[];
+    places: { name: string; chapels?: string[] }[];
 };
 
-// Fotos das paróquias: Câmara Municipal de Penela, cm-penela.pt/artigo-236-0 e artigo-98-101 (pedir autorização antes de publicar)
+// Textos, capelas e festas: documento enviado pelo cliente em dezembro de 2026 (não inclui a Cumeeira).
+// Povoações: cm-penela.pt/artigo-71-0.
+// Fotos: Câmara Municipal de Penela, cm-penela.pt/artigo-236-0 e artigo-98-101 (falta autorização).
+// A confirmar com o cliente: a padroeira de Podentes (Conceição ou Purificação).
 export const PARISHES: Parish[] = [
     {
         slug: 'cumeeira',
         name: 'Cumeeira',
         description: 'Igreja de raiz manuelina, com retábulo em talha da época de D. Pedro II.',
         patron: 'Padroeiro: São Sebastião',
+        church: 'Igreja da Cumeeira',
         image: '/paroquias/cumeeira.webp',
         massPlaces: ['Cumeeira', 'Câneve'],
-        churches: [
-            {
-                name: 'Igreja da Cumeeira',
-                image: '/paroquias/cumeeira.webp',
-                history: [
-                    'A paróquia tem como padroeiro o mártir São Sebastião.',
-                    'A construção da igreja assenta no estilo manuelino. Já sofreu bastantes alterações na sua estrutura em relação ao edifício inicial, devido às inúmeras obras de que foi alvo.',
-                    'No interior destaca-se a cabeceira, onde encontramos um retábulo em talha da época de D. Pedro II, e duas capelas: uma de talha dourada, com a representação do Ecce Homo, e outra enriquecida por esculturas em pedra de Ançã.'
-                ]
-            }
+        history: [
+            'A paróquia tem como padroeiro o mártir São Sebastião.',
+            'A construção da igreja assenta no estilo manuelino. Já sofreu bastantes alterações na sua estrutura em relação ao edifício inicial, devido às inúmeras obras de que foi alvo.',
+            'No interior destaca-se a cabeceira, onde encontramos um retábulo em talha da época de D. Pedro II, e duas capelas: uma de talha dourada, com a representação do Ecce Homo, e outra enriquecida por esculturas em pedra de Ançã.'
         ],
+        feasts: [],
         places: [
             { name: 'Bouçã' },
-            { name: 'Cabeça Redonda', chapel: 'Nossa Senhora da Encarnação' },
-            { name: 'Câneve', chapel: 'São João' },
+            { name: 'Cabeça Redonda', chapels: ['Capela de Nossa Senhora da Encarnação'] },
+            { name: 'Câneve', chapels: ['Capela de São João'] },
             { name: 'Casal Novo' },
             { name: 'Cavadas' },
-            { name: 'Favacal', chapel: 'Nossa Senhora da Conceição' },
-            { name: 'Ferraria de São João', chapel: 'São João' },
+            { name: 'Favacal', chapels: ['Capela de Nossa Senhora da Conceição'] },
+            { name: 'Ferraria de São João', chapels: ['Capela de São João'] },
             { name: 'Gagos' },
-            { name: 'Grocinas', chapel: 'Nossa Senhora do Livramento' },
-            { name: 'Louriceira', chapel: 'São Romão' },
+            { name: 'Grocinas', chapels: ['Capela de Nossa Senhora do Livramento'] },
+            { name: 'Louriceira', chapels: ['Capela de São Romão'] },
             { name: 'Ribeirinho' },
-            { name: 'São Paulo', chapel: 'São Paulo' },
-            { name: 'Venda dos Moinhos', chapel: 'Santa Luzia' },
-            { name: 'Vendas das Figueiras', chapel: 'Santo António' }
+            { name: 'São Paulo', chapels: ['Capela de São Paulo'] },
+            { name: 'Venda dos Moinhos', chapels: ['Capela de Santa Luzia'] },
+            { name: 'Vendas das Figueiras', chapels: ['Capela de Santo António'] }
         ]
     },
     {
         slug: 'espinhal',
         name: 'Espinhal',
-        description: 'Igreja quinhentista de três naves, com retábulos em pedra de Ançã.',
+        description:
+            'A maior igreja do concelho, quinhentista, de três naves e retábulos em pedra de Ançã.',
         patron: 'Padroeiro: São Sebastião',
+        church: 'Igreja do Espinhal',
         image: '/paroquias/espinhal.webp',
         massPlaces: ['Espinhal', 'Trilho'],
-        churches: [
+        history: [
+            'É o maior templo religioso do concelho de Penela. Dedicada a São Sebastião, a igreja data da segunda metade do século XVI e resultou da ampliação de um templo mais antigo. Estava anexa à colegiada de São Miguel de Penela, cujo pároco nomeava o vigário.',
+            'O interior tem três naves, com arcadas sustentadas por colunas jónicas do século XVI, e cobertura de madeira. A capela-mor guarda um retábulo barroco de talha dourada. As capelas colaterais, em pedra de Ançã, são um conjunto notável do renascimento tardio, próprio das oficinas coimbrãs seguidoras da arte de João de Ruão.',
+            'Sobre o arco triunfal destaca-se uma pintura barroca do Juízo Final. A igreja tem ainda azulejos enxaquetados do século XVII.',
+            'Uma tempestade, em maio de 1664, e o terramoto de 1755 causaram-lhe grandes estragos. Na reparação do final do século XVIII, a torre foi posta de lado e recuada em relação à frontaria.',
+            'Em 1811, as tropas francesas usaram a igreja como cavalariça e danificaram altares e imagens; até o púlpito foi queimado. A recuperação, liderada pelo pároco António Simões Antunes, permitiu reinaugurá-la a 5 de dezembro de 1887. Em 1898, um raio atingiu a frontaria, e as obras duraram até julho de 1900.',
+            'No Espinhal nasceu, em 1713, o bispo D. Vicente da Gama Leal. A paróquia teve pároco residente até 2004.'
+        ],
+        feasts: [
             {
-                name: 'Igreja do Espinhal',
-                image: '/paroquias/espinhal.webp',
-                history: [
-                    'A paróquia tem como padroeiro o mártir São Sebastião.',
-                    'A igreja, quinhentista, junta o tardo-renascentista e o barroco. Tem três naves, com cobertura de madeira.',
-                    'Possui retábulos tardo-renascentistas em pedra de Ançã, de oficina coimbrã seguidora da arte de João de Ruão, azulejos enxaquetados do século XVII, e o retábulo-mor e pinturas barrocas do século XVIII.',
-                    'A frontaria setecentista é larga e dividida em três panos, um esquema corrente na região nos séculos XVIII e XIX. A torre é barroca, de feição regional.'
-                ]
+                when: '20 de janeiro',
+                name: 'São Sebastião',
+                detail: 'Missa solene e procissão, no dia do padroeiro ou num dia próximo.'
+            },
+            {
+                when: 'Último domingo de maio',
+                name: 'Nossa Senhora de Fátima',
+                detail: 'Procissão de velas na vila, depois de um mês de recitação do terço.'
+            },
+            { when: 'Junho', name: 'Santo António do Calvário' },
+            { when: 'Último domingo de agosto', name: 'Nossa Senhora da Piedade' },
+            { when: 'Dia de Cristo Rei', name: 'Sagrado Coração de Jesus' },
+            {
+                when: 'Todos os anos',
+                name: 'Corpo de Deus',
+                detail: 'Missa solene e procissão eucarística.'
+            },
+            {
+                when: 'Todos os anos',
+                name: 'Nossa Senhora dos Milagres',
+                detail: 'Em Fetais Cimeiros.'
+            },
+            {
+                when: 'Todos os anos',
+                name: 'São João do Deserto',
+                detail: 'Na Serra de Santa Maria, uma devoção cuja origem se perde no tempo.'
             }
         ],
         places: [
-            { name: 'Bajancas Cimeiras' },
+            {
+                name: 'Bajancas Cimeiras',
+                chapels: ['Capela de São João Soberbo', 'Capela de Nossa Senhora do Amparo']
+            },
             { name: 'Bajancas Fundeiras' },
+            { name: 'Cabo d’Aldeia', chapels: ['Capela de Santa Luzia (capela mortuária)'] },
             { name: 'Cancelas' },
             { name: 'Carvalhal da Serra' },
+            {
+                name: 'Espinhal',
+                chapels: [
+                    'Capela de Santo Cristo',
+                    'Capela do Senhor dos Aflitos',
+                    'Capela de Nossa Senhora da Piedade do Calvário'
+                ]
+            },
             { name: 'Esquio' },
-            { name: 'Fetais Cimeiros' },
+            { name: 'Fetais Cimeiros', chapels: ['Capela de Nossa Senhora dos Milagres'] },
             { name: 'Fojo' },
             { name: 'Louçainha' },
             { name: 'Malhada Velha' },
             { name: 'Pardieiros Fundeiros' },
             { name: 'Pessegueiro' },
             { name: 'Relvas' },
+            { name: 'Serra de Santa Maria', chapels: ['Capela de São João do Deserto'] },
+            { name: 'Silveira', chapels: ['Capela de Nossa Senhora de Guadalupe'] },
             { name: 'Silveira Pequena' },
             { name: 'Tarrasteira' },
             { name: 'Traquinai' },
-            { name: 'Trilho' }
+            { name: 'Trilho', chapels: ['Capela de São Pedro'] }
         ]
     },
     {
         slug: 'podentes',
         name: 'Podentes',
-        description: 'Igreja matriz do século XIII, marcada pela sua alta torre sineira.',
+        description: 'Igreja com origem no século XIII, marcada pela sua alta torre sineira.',
         patron: 'Padroeira: Nossa Senhora da Conceição',
+        church: 'Igreja de Podentes',
         image: '/paroquias/podentes.webp',
         massPlaces: ['Podentes'],
-        churches: [
+        history: [
+            'A paróquia tem como padroeira Nossa Senhora da Conceição, Padroeira de Portugal.',
+            'Já existia uma igreja em Podentes em 1274. Os documentos do arcediagado de Penela, de 1320-1321, dão-lhe a invocação de Santa Maria.',
+            'Podentes já era concelho em 1222. Recebeu foral manuelino em 1514 e foi integrado no concelho de Penela em 1836.',
+            'O edifício atual é amplo, de linhas simples e direitas, e resulta de grandes obras de remodelação no século XIX. O interior tem uma só nave, uma capela única na cabeceira e altar-mor oitocentista.',
+            'Nas laterais há duas capelas. A da esquerda, do Santíssimo Sacramento, é do século XVII. A da direita, de Nossa Senhora do Rosário, é coberta por uma cúpula de pedra do século XVI e guarda uma imagem de Nossa Senhora em pedra, da época manuelina.',
+            'No templo existia ainda uma imagem trecentista da Virgem, da oficina do Mestre Pêro. A torre sineira, com dois sinos de bronze, fica à esquerda da igreja e pertence à Junta de Freguesia.'
+        ],
+        feasts: [
             {
-                name: 'Igreja de Podentes',
-                image: '/paroquias/podentes.webp',
-                history: [
-                    'A paróquia tem como padroeira Nossa Senhora da Conceição, Padroeira de Portugal.',
-                    'A igreja matriz de Podentes remonta a 1272 ou 1274. Os registos históricos de 1320 indicam que tinha a invocação de Santa Maria e pertencia ao arcediago de Penela.',
-                    'É um monumento com linhas exteriores simples e direitas, em que se destaca a alta torre, com dois sinos de bronze. O interior tem uma só nave, com uma capela única na cabeceira e altar-mor oitocentista.',
-                    'Nas laterais há duas capelas. A da esquerda, do Santíssimo Sacramento, remonta ao século XVII. A da direita, em honra da Senhora do Rosário, é coberta por uma cúpula de pedra quinhentista e tem uma imagem da Senhora em pedra de Ançã, da época manuelina.',
-                    'No templo existia ainda uma imagem trecentista da Virgem, da oficina do Mestre Pêro.'
-                ]
+                when: '2 de fevereiro',
+                name: 'Nossa Senhora da Purificação',
+                detail: 'Celebra-se com uma missa.'
+            },
+            {
+                when: 'Último domingo de agosto',
+                name: 'Nossa Senhora das Neves',
+                detail: 'Em Alfafar. É uma festa muito antiga, e a capela tem uma irmandade fundada em 1903.'
+            },
+            { when: 'Setembro', name: 'Nossa Senhora da Piedade', detail: 'Na igreja matriz.' },
+            { when: 'Todos os anos', name: 'Corpo de Deus' },
+            {
+                when: 'Todos os anos',
+                name: 'Peregrinação da Bandeira a Dornes',
+                detail: 'Realiza-se há mais de um século.'
             }
         ],
         places: [
-            { name: 'Alfafar' },
+            { name: 'Alfafar', chapels: ['Capela de Nossa Senhora das Neves'] },
             { name: 'Aradas' },
-            { name: 'Casal da Azenha' },
+            { name: 'Casal da Azenha', chapels: ['Capela de Nossa Senhora da Piedade'] },
             { name: 'Casinha' },
-            { name: 'Cheira' },
-            { name: 'Gateira' },
-            { name: 'Lagoa de Podentes' },
-            { name: 'Vendas de Podentes' }
+            { name: 'Cheira', chapels: ['Capela de Nossa Senhora da Saúde'] },
+            { name: 'Gateira', chapels: ['Capela de Nossa Senhora'] },
+            { name: 'Lagoa de Podentes', chapels: ['Capela de São Tiago'] },
+            { name: 'Podentes', chapels: ['Capela de São Pedro'] },
+            { name: 'Vendas de Podentes', chapels: ['Capela de Santo António'] }
         ]
     },
     {
-        slug: 'sao-miguel-santa-eufemia-rabacal',
-        name: 'São Miguel, Santa Eufémia e Rabaçal',
-        description: 'Reúne a igreja do Castelo de Penela, a de Santa Eufémia e a do Rabaçal.',
-        patron: 'Três igrejas, uma só paróquia',
+        slug: 'sao-miguel',
+        name: 'São Miguel',
+        description: 'A igreja do Castelo de Penela, renascentista, com altares em talha dourada.',
+        patron: 'Padroeiro: São Miguel Arcanjo',
+        church: 'Igreja de São Miguel',
         image: '/paroquias/sao-miguel.webp',
         cardFocus: '50% 10%',
-        massPlaces: [
-            SANTA_EUFEMIA,
-            'Rabaçal',
-            'Taliscas',
-            'Cerejeiras',
-            'Viavai',
-            'Fetais Fundeiros'
+        massPlaces: [SAO_MIGUEL, 'Santo Amaro', 'São Sebastião', 'Sra. do Outeiro'],
+        history: [
+            'A Igreja de São Miguel fica dentro do Castelo de Penela. O foral de 1137, dado por D. Afonso Henriques, já fala de uma igreja, e em 1160 aparece a referência a um templo com a invocação de São Miguel, que se mantém até hoje.',
+            'Pertenceu ao padroado real desde a fundação da monarquia, e D. Dinis doou-a à Infanta D. Isabel em 1297. Na primeira metade do século XV, o Infante D. Pedro, duque de Coimbra e senhor de Penela, aumentou o templo. O edifício atual resulta sobretudo da grande remodelação da segunda metade do século XVI.',
+            'Tem três naves e uma larga capela-mor, com cobertura de madeira assente em duas arcadas de colunas renascentistas. Os altares são de talha barroca, e os laterais, em talha dourada, são típicos do reinado de D. Pedro II.',
+            'Entre as esculturas destaca-se a imagem de Nossa Senhora com o Menino, em pedra, de João de Ruão, da década de 1530. São também de notar as imagens de Santa Ana e de Nossa Senhora da Nazaré.',
+            'Na década de 1940, a torre sineira foi aumentada para receber o relógio municipal. Os sinos são de 1778, dedicado a São Sebastião, e de 1872.',
+            'O pároco vivia no paço que o Infante D. Pedro tinha no castelo e que doou à igreja. Desde 1952, São Miguel e Santa Eufémia partilham o mesmo pároco.'
         ],
-        churches: [
+        feasts: [
+            { when: '2.º domingo de Páscoa', name: 'São Sebastião', detail: 'Em São Sebastião.' },
             {
-                name: 'São Miguel',
-                image: '/paroquias/sao-miguel.webp',
-                history: [
-                    'Descrita no foral de 1137 como igreja românica, a Igreja de São Miguel fica no interior do Castelo de Penela e é um dos testemunhos da antiguidade desta fortaleza. Do templo original já nada resta, muito devido à profunda remodelação do século XVI.',
-                    'Hoje enquadra-se no estilo renascentista. A capela-mor está toda revestida a talha dourada, sobretudo dos finais do século XVII, e guarda uma imagem da Senhora com o Menino, de 1530, da autoria de João de Ruão.',
-                    'Em 1433, o Infante D. Pedro, Senhor de Penela, instituiu aqui o culto a São Miguel. Por sua intercessão, D. Duarte concedeu carta de feira franca à vila. A feira celebra-se até hoje, a 29 de setembro, dia de São Miguel e feriado municipal.'
-                ]
+                when: 'Pentecostes',
+                name: 'Divino Espírito Santo',
+                detail: 'Missa solene na capela da Chainça.'
+            },
+            { when: '1.º domingo de junho', name: 'Santo Amaro', detail: 'Em Santo Amaro.' },
+            { when: 'Último fim de semana de julho', name: 'Santo António da Ribeira' },
+            {
+                when: '15 de agosto',
+                name: 'Nossa Senhora da Nazaré',
+                detail: 'Padroeira da vila de Penela. É certamente a festa religiosa mais antiga: já se fazia no século XIV.'
             },
             {
-                name: 'Santa Eufémia',
-                image: '/paroquias/santa-eufemia.webp',
-                history: [
-                    'Monumento nacional pelo Decreto 5/2002. O conjunto atual data do século XVI, mas há registos da igreja já em 1254, o que sugere uma expansão do povoado para fora das muralhas.',
-                    'É uma construção renascentista, com a fachada principal virada a oeste. Tem três naves separadas por arcadas toscanas, cobertura de madeira e três capelas na cabeceira. A capela-mor é abobadada em berço.',
-                    'Destacam-se a forma como a arquitetura, as capelas e a decoração se integram, e os azulejos de estilo coimbrão presentes nas várias capelas.'
-                ]
+                when: '29 de setembro',
+                name: 'São Miguel Arcanjo',
+                detail: 'Missa solene do padroeiro, no dia da Feira de São Miguel e feriado municipal.'
             },
             {
-                name: 'Rabaçal',
-                image: '/paroquias/rabacal.webp',
-                history: [
-                    'Pertenceu ao padroado do Mosteiro de Santa Cruz de Coimbra e, mais tarde, ao da Universidade. A construção remonta ao século XVI, mas a fachada atual é tipicamente neoclássica.',
-                    'O edifício resulta de inúmeras reformas, das quais as mais importantes datam de 1788 a 1793. O interior tem uma única nave e uma cabeceira que guarda um retábulo oitocentista. Os altares laterais mostram o gosto neoclássico dos finais de setecentos.'
-                ]
+                when: '8 de dezembro',
+                name: 'Imaculada Conceição',
+                detail: 'Missa solene na capela de Nossa Senhora da Conceição, em Penela.'
             }
         ],
         places: [
             { name: 'Além d’Água' },
-            { name: 'Besteiro' },
-            { name: 'Caldeirão' },
             { name: 'Camarinha' },
-            { name: 'Camela' },
             { name: 'Carregã' },
-            { name: 'Carvalhais' },
             { name: 'Carvalhal' },
             { name: 'Carvalheira da Boiça' },
-            { name: 'Carvalhinhos' },
             { name: 'Casais do Cabra' },
             { name: 'Casal Pinto' },
             { name: 'Casalinho' },
-            { name: 'Cerejeiras' },
-            { name: 'Chainça' },
-            { name: 'Chanca' },
+            { name: 'Chainça', chapels: ['Capela do Divino Espírito Santo'] },
             { name: 'Chão de Ourique' },
+            { name: 'Covão' },
+            { name: 'Espinheiro' },
+            { name: 'Ferrarias' },
+            { name: 'Infesto' },
+            { name: 'Melhorado' },
+            { name: 'Monte de Vez', chapels: ['Capela da Senhora do Monte'] },
+            { name: 'Pastor' },
+            { name: 'Penela', chapels: ['Capela de Nossa Senhora da Conceição'] },
+            { name: 'Poupa' },
+            { name: 'Póvoa de Chão de Ourique', chapels: ['Capela de São Pedro'] },
+            { name: 'Santo Amaro', chapels: ['Capela de Santo Amaro'] },
+            { name: 'Santo António da Ribeira', chapels: ['Capela de Santo António da Ribeira'] },
+            { name: 'São Sebastião' },
+            { name: 'São Simão', chapels: ['Capela de Nossa Senhora da Graça'] },
+            { name: 'Senhora do Outeiro', chapels: ['Capela da Senhora do Ó'] },
+            { name: 'Silveirinha' },
+            { name: 'Tola', chapels: ['Capela de Nossa Senhora do Livramento'] },
+            { name: 'Tolica' },
+            { name: 'Torre D. Jerónima' },
+            { name: 'Vale do Espinhal' }
+        ]
+    },
+    {
+        slug: 'santa-eufemia',
+        name: 'Santa Eufémia',
+        description: 'Monumento nacional, exemplo da arte renascentista da bacia do Mondego.',
+        patron: 'Padroeira: Santa Eufémia, mártir',
+        church: 'Igreja de Santa Eufémia',
+        image: '/paroquias/santa-eufemia.webp',
+        massPlaces: [SANTA_EUFEMIA, 'Taliscas', 'Cerejeiras', 'Viavai', 'Fetais Fundeiros'],
+        history: [
+            'A Igreja de Santa Eufémia nasceu com a expansão da vila de Penela para sul. Já existia em 1254 e pertencia à Ordem de São Bento de Avis. Dessa época resta um capitel românico, transformado em pia de água benta.',
+            'O conjunto atual, do século XVI, representa bem a arte renascentista da bacia do Mondego. Tem três naves separadas por arcadas toscanas, cobertura de madeira e três capelas na cabeceira, com azulejos de estilo coimbrão. O portal principal é de 1551 e o altar de Santo António de 1561.',
+            'Destacam-se o altar do Espírito Santo, em pedra de Ançã, das oficinas coimbrãs, a imagem gótica de Nossa Senhora do Rosário, da segunda metade do século XV, e a pia batismal manuelina.',
+            'Na década de 1950, o exterior foi profundamente alterado: fecharam-se três janelas, abriu-se um grande óculo e a torre sineira ficou mais alta. A última grande obra de conservação foi feita em 1995 e 1996.',
+            'A igreja é monumento nacional desde 2002. Foram também classificadas três peças do interior: a imagem de Nossa Senhora com o Menino, a de Santa Eufémia e o altar do Espírito Santo.',
+            'Em 1811, para a custódia de prata dourada não ser roubada pelas tropas francesas, levaram-na para São João do Deserto. Um pastor guardou-a dia e noite, escondida debaixo de pedras e fenos, até as tropas serem expulsas.'
+        ],
+        feasts: [
+            {
+                when: '3.º domingo de Páscoa',
+                name: 'Nossa Senhora do Pranto',
+                detail: 'Em Viavai.'
+            },
+            {
+                when: 'Junho',
+                name: 'Santo António',
+                detail: 'No Convento de Santo António, em Penela.'
+            },
+            {
+                when: '2.º domingo de julho',
+                name: 'Senhora da Glória',
+                detail: 'Na Senhora da Glória.'
+            },
+            { when: 'Agosto', name: 'Nossa Senhora da Piedade', detail: 'Nas Taliscas.' },
+            {
+                when: '14 de agosto',
+                name: 'Nossa Senhora da Nazaré',
+                detail: 'A imagem fica na igreja cerca de uma semana. Na noite de 14 há missa e procissão de velas até São Miguel.'
+            },
+            { when: '16 de setembro', name: 'Santa Eufémia', detail: 'Missa no dia da padroeira.' },
+            {
+                when: 'Todos os anos',
+                name: 'Corpo de Deus',
+                detail: 'Em Penela, alterna entre Santa Eufémia e São Miguel.'
+            }
+        ],
+        places: [
+            { name: 'Besteiro' },
+            { name: 'Caldeirão' },
+            { name: 'Camela' },
+            { name: 'Carregã' },
+            { name: 'Carvalhais', chapels: ['Capela de São Mateus'] },
+            { name: 'Carvalhinhos' },
+            { name: 'Casal Pinto' },
+            { name: 'Cerejeiras', chapels: ['Capela de Nossa Senhora da Graça'] },
             { name: 'Chãs' },
             { name: 'Coidel' },
-            { name: 'Cova da Lapa' },
-            { name: 'Covão' },
+            { name: 'Cova da Lapa', chapels: ['Capela de Nossa Senhora das Candeias'] },
             { name: 'Dueça' },
-            { name: 'Espinheiro' },
             { name: 'Estrada de Viavai' },
             { name: 'Farelo' },
-            { name: 'Fartosa' },
-            { name: 'Ferrarias' },
-            { name: 'Fetais Fundeiros' },
+            { name: 'Fetais Fundeiros', chapels: ['Capela de Santo António da Lapa'] },
             { name: 'Fojo' },
-            { name: 'Freixiosa' },
-            { name: 'Infesto' },
-            { name: 'Legacão' },
-            { name: 'Melhorado' },
+            { name: 'Freixiosa', chapels: ['Capela de São Silvestre'] },
             { name: 'Nogueiras das Cerejeiras' },
-            { name: 'Ordem' },
             { name: 'Pastor' },
-            { name: 'Penela' },
+            {
+                name: 'Penela',
+                chapels: [
+                    'Igreja do Convento de Santo António',
+                    'Igreja da Misericórdia',
+                    'Capela de São Lourenço'
+                ]
+            },
             { name: 'Ponte da Veia' },
             { name: 'Ponte do Espinhal' },
             { name: 'Porto Judeus' },
             { name: 'Poupa' },
-            { name: 'Póvoa' },
-            { name: 'Rabaçal' },
-            { name: 'Santo António' },
-            { name: 'São Sebastião' },
-            { name: 'São Simão' },
-            { name: 'Senhora da Glória' },
+            { name: 'Santo Estêvão', chapels: ['Capela de Santo Estêvão'] },
+            { name: 'Senhora da Glória', chapels: ['Capela de Nossa Senhora da Glória'] },
             { name: 'Serradas da Freixiosa' },
-            { name: 'Silveirinha' },
-            { name: 'Taliscas' },
-            { name: 'Tola' },
-            { name: 'Tolica' },
-            { name: 'Torre Chão Pereiro' },
-            { name: 'Torre D. Jerónima' },
+            { name: 'Taliscas', chapels: ['Capela de Nossa Senhora da Piedade'] },
+            { name: 'Torre Chão Pereiro', chapels: ['Capela de Nossa Senhora das Candeias'] },
             { name: 'Vale do Espinhal' },
-            { name: 'Viavai' },
+            { name: 'Viavai', chapels: ['Capela de Nossa Senhora do Pranto'] },
             { name: 'Vieiros' }
+        ]
+    },
+    {
+        slug: 'rabacal',
+        name: 'Rabaçal',
+        description: 'Igreja de fachada neoclássica, com esculturas dos séculos XV e XVI.',
+        patron: 'Padroeira: Santa Maria Madalena',
+        church: 'Igreja do Rabaçal',
+        image: '/paroquias/rabacal.webp',
+        massPlaces: ['Rabaçal'],
+        history: [
+            'A Igreja de Santa Maria Madalena pertenceu ao padroado do Mosteiro de Santa Cruz de Coimbra e, mais tarde, ao da Universidade. A construção remonta ao século XVI, mas o edifício atual resulta de várias reformas, sobretudo entre 1788 e 1793, com acabamentos ainda em 1795.',
+            'A fachada é muito simples, de traça neoclássica. O interior tem uma só nave, e a capela-mor guarda um retábulo oitocentista. São de notar duas esculturas setecentistas, de São Domingos e de Santa Teresa.',
+            'A 5 de julho de 2005, ao abrir-se uma vala junto ao muro da igreja, foi descoberto um conjunto de esculturas góticas em pedra, dos séculos XV e XVI: Santa Maria Madalena, Santo António, Nossa Senhora da Piedade, Santíssima Trindade e São Sebastião. Estão incompletas, talvez devido à passagem das tropas napoleónicas em 1811.',
+            'O livro de registos mais antigo que se conhece desta paróquia é de 1611 e está no Arquivo da Universidade de Coimbra.'
+        ],
+        feasts: [],
+        places: [
+            { name: 'Chanca', chapels: ['Capela de Santa Luzia'] },
+            { name: 'Fartosa', chapels: ['Capela de Santa Ana'] },
+            { name: 'Legacão' },
+            { name: 'Ordem' },
+            {
+                name: 'Rabaçal',
+                chapels: [
+                    'Capela de São João',
+                    'Capela de São Jorge',
+                    'Capela de Nossa Senhora da Piedade'
+                ]
+            }
         ]
     }
 ];

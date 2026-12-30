@@ -9,7 +9,7 @@ export default function Parishes() {
     return (
         <section id="paroquias" className="mx-auto max-w-7xl px-6 py-20 md:py-24">
             <SectionHeading eyebrow="Comunidades" title="As nossas paróquias" />
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {PARISHES.map((p, i) => (
                     <Link
                         key={p.slug}

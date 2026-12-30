@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CONTACT, MASSES, PARISHES, WEEK_LABEL } from '@/lib/content';
+import { CONTACT, DAY_NOTES, MASSES, PARISHES, WEEK_LABEL } from '@/lib/content';
 import { formatDate } from '@/lib/dates';
 import { useToday } from '@/lib/useToday';
 import SectionHeading from './SectionHeading';
@@ -81,6 +81,9 @@ export default function Masses() {
                                     <span className="font-sans text-base text-crimson">Hoje</span>
                                 )}
                             </h3>
+                            {DAY_NOTES[date] && (
+                                <p className="pt-4 font-semibold text-crimson">{DAY_NOTES[date]}</p>
+                            )}
                             <ul>
                                 {masses.map((m) => (
                                     <li
