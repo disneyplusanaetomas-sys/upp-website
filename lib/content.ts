@@ -23,7 +23,7 @@ export const NAV = [
     { label: 'Contactos', href: '#contactos' }
 ];
 
-// Os horários de atendimento e as ligações (LINKS) estão guardados, mas para já não aparecem no site
+// Os horários de atendimento estão guardados, mas para já não aparecem no site
 export const CONTACT = {
     phone: '925 634 632',
     phoneHref: 'tel:+351925634632',
@@ -34,9 +34,8 @@ export const CONTACT = {
 };
 
 export const LINKS = [
-    { label: 'Diocese de Coimbra', href: 'https://www.diocesedecoimbra.pt' },
-    { label: 'Vaticano', href: 'https://www.vatican.va' },
-    { label: 'Liturgia diária', href: 'https://www.liturgia.pt' }
+    { label: 'Vatican News', href: 'https://www.vaticannews.va/pt.html' },
+    { label: 'Diocese de Coimbra', href: 'https://www.diocesedecoimbra.pt' }
 ];
 
 export const ACCENTS = ['bg-crimson text-white', 'bg-gold text-navy-dark', 'bg-navy text-white'];
@@ -44,55 +43,42 @@ export const ACCENTS = ['bg-crimson text-white', 'bg-gold text-navy-dark', 'bg-n
 const SANTA_EUFEMIA = 'Igreja de Santa Eufémia, Penela';
 const SAO_MIGUEL = 'Igreja de São Miguel, Penela';
 
+export const WEEK_LABEL = '28 de dezembro de 2026 a 3 de janeiro de 2027';
+
 type NewsItem = {
     category: string;
     date: string;
     title: string;
-    summary: string;
-    image: string;
-    /** Mostra a imagem inteira na notícia principal, para não cortar o texto que ela tem */
-    wholeImage?: boolean;
+    summary?: string;
+    /** Mensagem completa, em parágrafos: aparece sobre a noite de Belém, sem imagem. Só na notícia principal. */
+    message?: { text: string[]; author: string };
+    image?: string;
 };
 
-// A primeira é a notícia principal
+// A primeira é a notícia principal; as outras ficam por data. Retirar as que já passaram.
 export const NEWS: NewsItem[] = [
     {
-        category: 'Ano Novo',
-        date: '1 de janeiro de 2027',
-        title: 'Feliz Ano Novo',
-        summary:
-            'Antes de tudo, diga obrigado! A Unidade Pastoral de Penela deseja a todas as famílias um 2027 cheio de paz e esperança.',
-        image: '/noticias/ano-novo.webp',
-        wholeImage: true
-    },
-    {
-        category: 'Celebrações',
-        date: '20 de dezembro de 2026',
-        title: 'Bênção das Grávidas no 4.º Domingo do Advento',
-        summary:
-            'A bênção realiza-se na Eucaristia das 12h00, na Igreja de Santa Eufémia, em Penela.',
-        image: unsplash('photo-1438032005730-c779502df39b')
-    },
-    {
-        category: 'Festas',
-        date: '20 de dezembro de 2026',
-        title: 'Festa de Nossa Senhora do Ó',
-        summary: 'Eucaristia às 15h00, na Sra. do Outeiro.',
-        image: unsplash('photo-1681157984736-1658c29dbbc3')
-    },
-    {
-        category: 'Natal',
-        date: '25 de dezembro de 2026',
-        title: 'Votos de um Santo Natal',
-        summary: 'A Unidade Pastoral de Penela deseja a todas as famílias um Natal cheio de paz.',
-        image: unsplash('photo-1482330454287-3cf6611d0bc9')
+        category: 'Mensagem',
+        date: '30 de dezembro de 2026',
+        title: 'Mensagem de Natal e Ano Novo',
+        message: {
+            text: [
+                'À Unidade Pastoral de Penela,',
+                'Neste tempo tão especial do Natal, em que celebramos o nascimento de Jesus, desejo que a luz de Belém ilumine os nossos corações e as nossas famílias, trazendo paz, alegria, esperança e renovando em cada um de nós a fé e a vontade de caminharmos juntos.',
+                'Que o Menino Jesus nos ensine a viver com mais amor, humildade, solidariedade e espírito de partilha, tornando as nossas comunidades lugares de encontro, fraternidade e acolhimento, onde ninguém se sinta sozinho e onde todos encontrem razões para acreditar e esperar.',
+                'Ao aproximarmo-nos de um Novo Ano, desejo a todos que 2027 seja um tempo de bênçãos, saúde, paz e renovada esperança.',
+                'Que o Deus Menino acompanhe cada família, fortaleça os que atravessam momentos de dificuldade e nos ajude a continuar a construir, juntos, uma comunidade viva, unida e comprometida com o Evangelho.',
+                'A todos, um Santo e Feliz Natal e um Ano Novo cheio da presença e do amor de Deus!'
+            ],
+            author: 'Padre Vítor Pauseiro'
+        }
     },
     {
         category: 'Serviço pastoral',
-        date: '28 de dezembro de 2026 a 3 de janeiro de 2027',
+        date: WEEK_LABEL,
         title: 'Horários das celebrações desta semana',
         summary: 'Consulte as Eucaristias e Celebrações da Palavra em toda a Unidade Pastoral.',
-        image: unsplash('photo-1504052434569-70ad5836ab65')
+        image: '/noticias/missas.webp'
     }
 ];
 
@@ -103,8 +89,6 @@ export type Mass = {
     place: string;
     note?: string;
 };
-
-export const WEEK_LABEL = '28 de dezembro de 2026 a 3 de janeiro de 2027';
 
 /** Dias com nome próprio no calendário litúrgico */
 export const DAY_NOTES: Record<string, string> = {
@@ -529,30 +513,10 @@ export type ParishEvent = {
 
 export const EVENTS: ParishEvent[] = [
     {
-        title: 'Luz da Paz de Belém',
-        summary: 'Partilha da luz nas missas, com os escuteiros. Traga a sua vela.',
-        image: '/eventos/luz-da-paz-de-belem.webp',
-        poster: true,
-        dates: [
-            {
-                date: '2026-12-19',
-                endDate: '2026-12-20',
-                place: 'Nas missas de Penela, Espinhal, Podentes, Cumeeira e Rabaçal'
-            }
-        ]
-    },
-    {
-        title: 'Bênção das Grávidas',
-        summary: `Na Eucaristia do 4.º Domingo do Advento. Inscrições: ${CONTACT.phone}.`,
-        image: '/eventos/bencao-das-gravidas.webp',
-        poster: true,
-        dates: [{ date: '2026-12-20', time: '12:00', place: SANTA_EUFEMIA }]
-    },
-    {
-        title: 'Festa de Nossa Senhora do Ó',
-        summary: 'Eucaristia festiva na Sra. do Outeiro.',
-        image: unsplash('photo-1602523961358-f9f03dd557db'),
-        dates: [{ date: '2026-12-20', time: '15:00', place: 'Sra. do Outeiro' }]
+        title: 'Fogaças do Menino Jesus',
+        summary: 'Eucaristia em São Sebastião.',
+        image: unsplash('photo-1438032005730-c779502df39b'),
+        dates: [{ date: '2027-01-03', time: '15:00', place: 'São Sebastião' }]
     },
     {
         title: 'Missa Jovem',

@@ -1,6 +1,6 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import Link from 'next/link';
-import { CONTACT, NAV } from '@/lib/content';
+import { CONTACT, LINKS, NAV } from '@/lib/content';
 import Logo from './Logo';
 import Stripe from './Stripe';
 
@@ -11,7 +11,7 @@ export default function Footer() {
     return (
         <footer id="contactos" className="bg-navy-dark text-white">
             <Stripe className="h-1.5" />
-            <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+            <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1.2fr_1fr_0.8fr]">
                 <div>
                     <Logo size={104} />
                     <p className="mt-6 max-w-xs leading-relaxed text-white/75">
@@ -38,6 +38,24 @@ export default function Footer() {
                             <MapPin className={icon} />
                             {CONTACT.address}
                         </li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 className="font-heading text-xl text-gold">Ligações</h2>
+                    <ul className="mt-5 space-y-4 text-white/85">
+                        {LINKS.map((l) => (
+                            <li key={l.href}>
+                                <a
+                                    href={l.href}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className={`inline-flex gap-3 ${link}`}
+                                >
+                                    <ExternalLink aria-hidden className={icon} />
+                                    {l.label}
+                                </a>
+                            </li>
+                        ))}
                     </ul>
                 </div>
                 <div>
