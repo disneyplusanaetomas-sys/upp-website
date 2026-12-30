@@ -27,9 +27,9 @@ export default function Hero() {
                         Unidade Pastoral de Penela
                     </span>
                     <h1 className="mt-6 lg:mt-0 font-heading text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[60px]">
-                        Um novo olhar
+                        Que este seja um
                         <br />
-                        com <span className="text-gold">esperança</span>
+                        lugar para <span className="text-gold">TODOS</span>
                     </h1>
                     <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
                         Horários de missas, notícias e eventos das nossas comunidades, tudo num só
