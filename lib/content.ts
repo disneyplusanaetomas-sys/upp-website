@@ -538,7 +538,7 @@ export const EVENTS: ParishEvent[] = [
         title: 'Dia Mundial da Paz',
         summary:
             'Dia de Santa Maria, Mãe de Deus. Tema: Desarmar a tecnologia, servir a paz. Celebrações: 09:00 Espinhal; 10:30 Cumeeira, Podentes e Rabaçal (Celebração da Palavra); 11:30 Taliscas; 12:00 São Miguel, Penela.',
-        image: '/eventos/dia-mundial-da-paz.webp',
+        image: '/eventos/dia-mundial-da-paz-azul.webp',
         poster: true,
         dates: [{ date: '2027-01-01', place: 'Em todas as paróquias' }]
     },
