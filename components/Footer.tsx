@@ -1,6 +1,6 @@
 import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import Link from 'next/link';
-import { CONTACT, LINKS, NAV } from '@/lib/content';
+import { CONTACT, FACEBOOK, LINKS, NAV } from '@/lib/content';
 import Logo from './Logo';
 import Stripe from './Stripe';
 
@@ -11,7 +11,7 @@ export default function Footer() {
     return (
         <footer id="contactos" className="bg-navy-dark text-white">
             <Stripe className="h-1.5" />
-            <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1.2fr_1fr_0.8fr]">
+            <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_0.9fr_1.2fr]">
                 <div>
                     <Logo size={104} />
                     <p className="mt-6 max-w-xs leading-relaxed text-white/75">
@@ -60,22 +60,31 @@ export default function Footer() {
                 </div>
                 <div>
                     <h2 className="font-heading text-xl text-gold">Redes sociais</h2>
-                    <a
-                        href={CONTACT.facebook}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="Facebook da Unidade Pastoral de Penela"
-                        className="mt-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-navy-dark transition-colors hover:bg-gold"
-                    >
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="currentColor"
-                            aria-hidden
-                            className="h-6 w-6"
-                        >
-                            <path d="M14 22v-8.5h2.9l.45-3.4H14V7.95c0-.98.28-1.65 1.7-1.65h1.8V3.25A24 24 0 0 0 14.87 3.1c-2.6 0-4.37 1.58-4.37 4.5v2.5H7.6v3.4h2.9V22z" />
-                        </svg>
-                    </a>
+                    <ul className="mt-5 space-y-3 text-white/85">
+                        {FACEBOOK.map((f) => (
+                            <li key={f.href}>
+                                <a
+                                    href={f.href}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className={`group inline-flex items-center gap-3 ${link}`}
+                                >
+                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-navy-dark transition-colors group-hover:bg-gold">
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="currentColor"
+                                            role="img"
+                                            aria-label="Facebook:"
+                                            className="h-5 w-5"
+                                        >
+                                            <path d="M14 22v-8.5h2.9l.45-3.4H14V7.95c0-.98.28-1.65 1.7-1.65h1.8V3.25A24 24 0 0 0 14.87 3.1c-2.6 0-4.37 1.58-4.37 4.5v2.5H7.6v3.4h2.9V22z" />
+                                        </svg>
+                                    </span>
+                                    {f.label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </div>
             <div className="border-t border-white/10">

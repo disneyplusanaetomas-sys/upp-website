@@ -64,7 +64,7 @@ export default async function ParishPage({ params }: Props) {
                                 <h2 id="igreja" className={heading}>
                                     {parish.church}
                                 </h2>
-                                <div className="mt-4 space-y-4 text-lg leading-relaxed">
+                                <div className="mt-4 space-y-4 hyphens-auto text-justify text-lg leading-relaxed">
                                     {parish.history.map((text) => (
                                         <p key={text}>{text}</p>
                                     ))}

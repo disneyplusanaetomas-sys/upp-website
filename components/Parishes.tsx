@@ -32,7 +32,6 @@ export default function Parishes() {
                             <h3 className="font-heading text-2xl font-semibold text-navy-dark">
                                 {p.name}
                             </h3>
-                            <p className="mt-2 leading-relaxed text-ink-muted">{p.description}</p>
                             <p className="mt-4 flex gap-2">
                                 <Church className="mt-1 h-4 w-4 shrink-0 text-crimson" />
                                 {p.patron}

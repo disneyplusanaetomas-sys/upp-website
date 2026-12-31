@@ -28,7 +28,6 @@ export const CONTACT = {
     phone: '925 634 632',
     phoneHref: 'tel:+351925634632',
     email: 'uppenela@gmail.com',
-    facebook: 'https://www.facebook.com/p/Unidade-Pastoral-de-Penela-100064589028565/',
     address: 'Rua do Sol, n.º 6, 3230-253 Penela',
     hours: ['Quinta-feira: 10h30 – 12h00', 'Sábado: 09h30 – 10h30']
 };
@@ -36,6 +35,30 @@ export const CONTACT = {
 export const LINKS = [
     { label: 'Vatican News', href: 'https://www.vaticannews.va/pt.html' },
     { label: 'Diocese de Coimbra', href: 'https://www.diocesedecoimbra.pt' }
+];
+
+// Páginas de Facebook no rodapé.
+export const FACEBOOK = [
+    {
+        label: 'Unidade Pastoral de Penela',
+        href: 'https://www.facebook.com/p/Unidade-Pastoral-de-Penela-100064589028565/'
+    },
+    {
+        label: 'Paróquia da Cumeeira',
+        href: 'https://www.facebook.com/profile.php?id=61565449536121'
+    },
+    {
+        label: 'Paróquia do Espinhal',
+        href: 'https://www.facebook.com/profile.php?id=61555817431296'
+    },
+    {
+        label: 'Paróquia do Rabaçal',
+        href: 'https://www.facebook.com/profile.php?id=61584723661452'
+    },
+    {
+        label: 'Catequese de Podentes',
+        href: 'https://www.facebook.com/DPodentes'
+    }
 ];
 
 export const ACCENTS = ['bg-crimson text-white', 'bg-gold text-navy-dark', 'bg-navy text-white'];
@@ -146,7 +169,6 @@ export type Parish = {
 // Textos, capelas e festas: documento enviado pelo cliente em dezembro de 2026 (não inclui a Cumeeira).
 // Povoações: cm-penela.pt/artigo-71-0.
 // Fotos: Câmara Municipal de Penela, cm-penela.pt/artigo-236-0 e artigo-98-101 (falta autorização).
-// A confirmar com o cliente: a padroeira de Podentes (Conceição ou Purificação).
 export const PARISHES: Parish[] = [
     {
         slug: 'cumeeira',
@@ -189,12 +211,12 @@ export const PARISHES: Parish[] = [
         image: '/paroquias/espinhal.webp',
         massPlaces: ['Espinhal', 'Trilho'],
         history: [
-            'É o maior templo religioso do concelho de Penela. Dedicada a São Sebastião, a igreja data da segunda metade do século XVI e resultou da ampliação de um templo mais antigo. Estava anexa à colegiada de São Miguel de Penela, cujo pároco nomeava o vigário.',
-            'O interior tem três naves, com arcadas sustentadas por colunas jónicas do século XVI, e cobertura de madeira. A capela-mor guarda um retábulo barroco de talha dourada. As capelas colaterais, em pedra de Ançã, são um conjunto notável do renascimento tardio, próprio das oficinas coimbrãs seguidoras da arte de João de Ruão.',
-            'Sobre o arco triunfal destaca-se uma pintura barroca do Juízo Final. A igreja tem ainda azulejos enxaquetados do século XVII.',
-            'Uma tempestade, em maio de 1664, e o terramoto de 1755 causaram-lhe grandes estragos. Na reparação do final do século XVIII, a torre foi posta de lado e recuada em relação à frontaria.',
-            'Em 1811, as tropas francesas usaram a igreja como cavalariça e danificaram altares e imagens; até o púlpito foi queimado. A recuperação, liderada pelo pároco António Simões Antunes, permitiu reinaugurá-la a 5 de dezembro de 1887. Em 1898, um raio atingiu a frontaria, e as obras duraram até julho de 1900.',
-            'No Espinhal nasceu, em 1713, o bispo D. Vicente da Gama Leal. A paróquia teve pároco residente até 2004.'
+            'A igreja do Espinhal, dedicada a São Sebastião, é a maior do concelho de Penela. Foi construída na segunda metade do século XVI, a partir da ampliação de uma igreja mais antiga.',
+            'Lá dentro, o espaço divide-se em três naves, separadas por arcos e colunas do século XVI, sob um teto de madeira. Na capela-mor brilha um retábulo barroco em talha dourada. As capelas ao lado, em pedra de Ançã, são um belo exemplo do Renascimento de Coimbra, na tradição do escultor João de Ruão.',
+            'Vale a pena levantar os olhos para a pintura barroca do Juízo Final, por cima do arco que abre para a capela-mor, e reparar nos azulejos em xadrez do século XVII.',
+            'A igreja resistiu a tempos difíceis. Uma tempestade, em maio de 1664, e o terramoto de 1755 causaram grandes estragos. Nas obras do final do século XVIII, a torre passou para o lado da igreja, um pouco recuada em relação à fachada.',
+            'Em 1811, durante as invasões francesas, as tropas usaram a igreja como cavalariça, danificaram altares e imagens e queimaram o púlpito. A recuperação, conduzida pelo pároco António Simões Antunes, terminou com a reabertura a 5 de dezembro de 1887. Em 1898, um raio atingiu a fachada, e as obras prolongaram-se até julho de 1900.',
+            'O Espinhal é também a terra natal do bispo D. Vicente da Gama Leal, nascido em 1713.'
         ],
         feasts: [
             {
@@ -263,34 +285,32 @@ export const PARISHES: Parish[] = [
         slug: 'podentes',
         name: 'Podentes',
         description: 'Igreja com origem no século XIII, marcada pela sua alta torre sineira.',
-        patron: 'Padroeira: Nossa Senhora da Conceição',
+        patron: 'Padroeira: Nossa Senhora da Purificação',
         church: 'Igreja de Podentes',
         image: '/paroquias/podentes.webp',
         massPlaces: ['Podentes'],
         history: [
-            'A paróquia tem como padroeira Nossa Senhora da Conceição, Padroeira de Portugal.',
-            'Já existia uma igreja em Podentes em 1274. Os documentos do arcediagado de Penela, de 1320-1321, dão-lhe a invocação de Santa Maria.',
-            'Podentes já era concelho em 1222. Recebeu foral manuelino em 1514 e foi integrado no concelho de Penela em 1836.',
-            'O edifício atual é amplo, de linhas simples e direitas, e resulta de grandes obras de remodelação no século XIX. O interior tem uma só nave, uma capela única na cabeceira e altar-mor oitocentista.',
-            'Nas laterais há duas capelas. A da esquerda, do Santíssimo Sacramento, é do século XVII. A da direita, de Nossa Senhora do Rosário, é coberta por uma cúpula de pedra do século XVI e guarda uma imagem de Nossa Senhora em pedra, da época manuelina.',
-            'No templo existia ainda uma imagem trecentista da Virgem, da oficina do Mestre Pêro. A torre sineira, com dois sinos de bronze, fica à esquerda da igreja e pertence à Junta de Freguesia.'
+            'Nossa Senhora da Purificação é a padroeira de Podentes e celebra-se a 2 de fevereiro.',
+            'A história cristã desta terra é muito antiga. Em 1274 já havia aqui uma igreja, e documentos de 1320 e 1321 mostram que era dedicada a Santa Maria. Podentes, que já era concelho em 1222, recebeu foral de D. Manuel I em 1514 e passou a fazer parte do concelho de Penela em 1836.',
+            'A igreja que hoje vemos deve o seu aspeto às grandes obras do século XIX. É ampla e de linhas simples, com uma só nave e um altar-mor da mesma época.',
+            'Vale a pena conhecer as duas capelas laterais. À esquerda fica a do Santíssimo Sacramento, do século XVII. À direita, a de Nossa Senhora do Rosário tem uma cúpula de pedra do século XVI e guarda uma imagem de Nossa Senhora, também em pedra, do tempo de D. Manuel I.',
+            'A igreja teve ainda uma imagem da Virgem do século XIV, feita na oficina de Mestre Pêro. No exterior, destaca-se a torre sineira, à esquerda do edifício, com dois sinos de bronze.'
         ],
         feasts: [
             {
                 when: '2 de fevereiro',
-                name: 'Nossa Senhora da Purificação',
-                detail: 'Celebra-se com uma missa.'
+                name: 'Nossa Senhora da Purificação'
             },
             {
                 when: 'Último domingo de agosto',
                 name: 'Nossa Senhora das Neves',
-                detail: 'Em Alfafar. É uma festa muito antiga, e a capela tem uma irmandade fundada em 1903.'
+                detail: 'Em Alfafar.'
             },
             { when: 'Setembro', name: 'Nossa Senhora da Piedade', detail: 'Na igreja matriz.' },
             { when: 'Todos os anos', name: 'Corpo de Deus' },
             {
                 when: 'Todos os anos',
-                name: 'Peregrinação da Bandeira a Dornes',
+                name: 'Peregrinação a Nossa Senhora do Pranto, Dornes',
                 detail: 'Realiza-se há mais de um século.'
             }
         ],
@@ -316,12 +336,12 @@ export const PARISHES: Parish[] = [
         cardFocus: '50% 10%',
         massPlaces: [SAO_MIGUEL, 'Santo Amaro', 'São Sebastião', 'Sra. do Outeiro'],
         history: [
-            'A Igreja de São Miguel fica dentro do Castelo de Penela. O foral de 1137, dado por D. Afonso Henriques, já fala de uma igreja, e em 1160 aparece a referência a um templo com a invocação de São Miguel, que se mantém até hoje.',
-            'Pertenceu ao padroado real desde a fundação da monarquia, e D. Dinis doou-a à Infanta D. Isabel em 1297. Na primeira metade do século XV, o Infante D. Pedro, duque de Coimbra e senhor de Penela, aumentou o templo. O edifício atual resulta sobretudo da grande remodelação da segunda metade do século XVI.',
-            'Tem três naves e uma larga capela-mor, com cobertura de madeira assente em duas arcadas de colunas renascentistas. Os altares são de talha barroca, e os laterais, em talha dourada, são típicos do reinado de D. Pedro II.',
-            'Entre as esculturas destaca-se a imagem de Nossa Senhora com o Menino, em pedra, de João de Ruão, da década de 1530. São também de notar as imagens de Santa Ana e de Nossa Senhora da Nazaré.',
-            'Na década de 1940, a torre sineira foi aumentada para receber o relógio municipal. Os sinos são de 1778, dedicado a São Sebastião, e de 1872.',
-            'O pároco vivia no paço que o Infante D. Pedro tinha no castelo e que doou à igreja. Desde 1952, São Miguel e Santa Eufémia partilham o mesmo pároco.'
+            'A igreja de São Miguel fica dentro das muralhas do Castelo de Penela, e a sua história começa quase com a de Portugal. O foral que D. Afonso Henriques deu à vila em 1137 já fala de uma igreja e, em 1160, há notícia de que era dedicada a São Miguel, como ainda hoje.',
+            'Esteve ligada à coroa desde o início do reino, e D. Dinis doou-a à Infanta D. Isabel em 1297. Na primeira metade do século XV, foi aumentada pelo Infante D. Pedro, duque de Coimbra e senhor de Penela. O edifício que hoje vemos resulta sobretudo das grandes obras da segunda metade do século XVI.',
+            'Lá dentro, duas filas de arcos e colunas renascentistas dividem o espaço em três naves, sob um teto de madeira. A capela-mor é larga, e os altares são de talha barroca. Os laterais, em talha dourada, são típicos do reinado de D. Pedro II.',
+            'Entre as esculturas, a mais notável é a de Nossa Senhora com o Menino, em pedra, feita por João de Ruão na década de 1530. Vale a pena reparar também nas imagens de Santa Ana e de Nossa Senhora da Nazaré.',
+            'A torre sineira ficou mais alta na década de 1940, para receber o relógio municipal. Tem um sino de 1778, dedicado a São Sebastião, e outro de 1872.',
+            'O pároco vivia no próprio castelo, no paço que o Infante D. Pedro doou à igreja. Desde 1952, São Miguel e Santa Eufémia partilham o mesmo pároco.'
         ],
         feasts: [
             { when: '2.º domingo de Páscoa', name: 'São Sebastião', detail: 'Em São Sebastião.' },
@@ -390,12 +410,12 @@ export const PARISHES: Parish[] = [
         image: '/paroquias/santa-eufemia.webp',
         massPlaces: [SANTA_EUFEMIA, 'Taliscas', 'Cerejeiras', 'Viavai', 'Fetais Fundeiros'],
         history: [
-            'A Igreja de Santa Eufémia nasceu com a expansão da vila de Penela para sul. Já existia em 1254 e pertencia à Ordem de São Bento de Avis. Dessa época resta um capitel românico, transformado em pia de água benta.',
-            'O conjunto atual, do século XVI, representa bem a arte renascentista da bacia do Mondego. Tem três naves separadas por arcadas toscanas, cobertura de madeira e três capelas na cabeceira, com azulejos de estilo coimbrão. O portal principal é de 1551 e o altar de Santo António de 1561.',
-            'Destacam-se o altar do Espírito Santo, em pedra de Ançã, das oficinas coimbrãs, a imagem gótica de Nossa Senhora do Rosário, da segunda metade do século XV, e a pia batismal manuelina.',
-            'Na década de 1950, o exterior foi profundamente alterado: fecharam-se três janelas, abriu-se um grande óculo e a torre sineira ficou mais alta. A última grande obra de conservação foi feita em 1995 e 1996.',
-            'A igreja é monumento nacional desde 2002. Foram também classificadas três peças do interior: a imagem de Nossa Senhora com o Menino, a de Santa Eufémia e o altar do Espírito Santo.',
-            'Em 1811, para a custódia de prata dourada não ser roubada pelas tropas francesas, levaram-na para São João do Deserto. Um pastor guardou-a dia e noite, escondida debaixo de pedras e fenos, até as tropas serem expulsas.'
+            'A igreja de Santa Eufémia nasceu quando a vila de Penela começou a crescer para sul. Já existia em 1254 e pertencia à Ordem de São Bento de Avis. Desse tempo resta uma peça curiosa: o topo de uma coluna românica, hoje transformado em pia de água benta.',
+            'A igreja que hoje vemos é do século XVI e um bom exemplo do Renascimento na região do Mondego. Tem três naves separadas por arcos, teto de madeira e três capelas ao fundo, com azulejos ao estilo de Coimbra. A porta principal é de 1551 e o altar de Santo António de 1561.',
+            'Lá dentro, vale a pena procurar o altar do Espírito Santo, em pedra de Ançã, feito nas oficinas de Coimbra. Repare também na imagem gótica de Nossa Senhora do Rosário, da segunda metade do século XV, e na pia batismal manuelina.',
+            'Na década de 1950, o exterior mudou bastante: fecharam-se três janelas, abriu-se uma grande janela redonda e a torre sineira ficou mais alta. As últimas grandes obras de conservação foram feitas em 1995 e 1996.',
+            'Desde 2002, a igreja é monumento nacional. Foram também classificadas três peças do interior: a imagem de Nossa Senhora com o Menino, a de Santa Eufémia e o altar do Espírito Santo.',
+            'Há ainda uma história para contar. Em 1811, para que as tropas francesas não roubassem a custódia de prata dourada, levaram-na para São João do Deserto. Um pastor guardou-a dia e noite, escondida debaixo de pedras e feno, até as tropas serem expulsas.'
         ],
         feasts: [
             {
@@ -477,10 +497,10 @@ export const PARISHES: Parish[] = [
         image: '/paroquias/rabacal.webp',
         massPlaces: ['Rabaçal'],
         history: [
-            'A Igreja de Santa Maria Madalena pertenceu ao padroado do Mosteiro de Santa Cruz de Coimbra e, mais tarde, ao da Universidade. A construção remonta ao século XVI, mas o edifício atual resulta de várias reformas, sobretudo entre 1788 e 1793, com acabamentos ainda em 1795.',
-            'A fachada é muito simples, de traça neoclássica. O interior tem uma só nave, e a capela-mor guarda um retábulo oitocentista. São de notar duas esculturas setecentistas, de São Domingos e de Santa Teresa.',
-            'A 5 de julho de 2005, ao abrir-se uma vala junto ao muro da igreja, foi descoberto um conjunto de esculturas góticas em pedra, dos séculos XV e XVI: Santa Maria Madalena, Santo António, Nossa Senhora da Piedade, Santíssima Trindade e São Sebastião. Estão incompletas, talvez devido à passagem das tropas napoleónicas em 1811.',
-            'O livro de registos mais antigo que se conhece desta paróquia é de 1611 e está no Arquivo da Universidade de Coimbra.'
+            'A igreja do Rabaçal é dedicada a Santa Maria Madalena, padroeira da paróquia. Nasceu no século XVI e esteve ligada ao Mosteiro de Santa Cruz de Coimbra e, mais tarde, à Universidade.',
+            'O edifício que hoje vemos é fruto de várias obras, sobretudo entre 1788 e 1793, com os últimos acabamentos em 1795. A fachada, de estilo neoclássico, encanta pela simplicidade. Lá dentro, a igreja tem uma só nave, um retábulo do século XIX na capela-mor e duas esculturas do século XVIII, de São Domingos e de Santa Teresa.',
+            'Em 2005, a terra revelou uma surpresa. A 5 de julho, ao abrir-se uma vala junto ao muro da igreja, foram encontradas esculturas góticas em pedra, dos séculos XV e XVI. Representam Santa Maria Madalena, Santo António, Nossa Senhora da Piedade, a Santíssima Trindade e São Sebastião. Estão incompletas, talvez por causa da passagem das tropas de Napoleão, em 1811.',
+            'A memória da paróquia guarda-se também em papel: o livro de registos mais antigo que se conhece é de 1611 e está no Arquivo da Universidade de Coimbra.'
         ],
         feasts: [],
         places: [
@@ -512,6 +532,16 @@ export type ParishEvent = {
 };
 
 export const EVENTS: ParishEvent[] = [
+    // Tema: mensagem do Papa Leão XIV para o 60.º Dia Mundial da Paz (vatican.va).
+    // Pintura: Bouguereau, Madonna das Rosas, 1903 (domínio público, Wikimedia Commons)
+    {
+        title: 'Dia Mundial da Paz',
+        summary:
+            'Dia de Santa Maria, Mãe de Deus. Tema: Desarmar a tecnologia, servir a paz. Celebrações: 09:00 Espinhal; 10:30 Cumeeira, Podentes e Rabaçal (Celebração da Palavra); 11:30 Taliscas; 12:00 São Miguel, Penela.',
+        image: '/eventos/dia-mundial-da-paz.webp',
+        poster: true,
+        dates: [{ date: '2027-01-01', place: 'Em todas as paróquias' }]
+    },
     {
         title: 'Fogaças do Menino Jesus',
         summary: 'Eucaristia em São Sebastião.',
